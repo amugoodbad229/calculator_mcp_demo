@@ -84,9 +84,9 @@ To connect, download and install the `.dxt` configuration file from the **Client
 <details>
 <summary><strong>🖱️ Connect to Cursor</strong></summary>
 
-Install instantly by clicking this link:
+Install instantly by pasting the link on browser:
 
-**[► Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=calculator-mcp-demo&config=eyJ1cmwiOiJodHRwczovL2NhbGN1bGF0b3ItbWNwLWRlbW8uZmFzdG1jcC5hcHAvbWNwIn0%3D)**
+cursor://anysphere.cursor-deeplink/mcp/install?name=calculator-mcp-demo&config=eyJ1cmwiOiJodHRwczovL2NhbGN1bGF0b3ItbWNwLWRlbW8uZmFzdG1jcC5hcHAvbWNwIn0%3D
 </details>
 
 <details>
