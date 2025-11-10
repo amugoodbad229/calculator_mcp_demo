@@ -13,38 +13,107 @@ This project provides a straightforward example of building and deploying an MCP
 *   **Multiplication:** Multiplies two numbers.
 *   **Division:** Divides one number by another, with error handling for division by zero.
 
+**[► View the Resource Board](https://www.tldraw.com/f/T6oHe2VW4S5P4fRhE0Aqv?d=v1615.74.4391.2086.ffRaTiBjrUWdHriaMNr01)**
+
 ## 🛠️ Tech Stack
 
 *   Python
 *   FastMCP
 *   httpx
 
-## ⚙️ Getting Started
+## 🚀 How to Use It
 
-### Prerequisites
+Choose your preferred client or tool from the options below and use the provided snippet to connect.
 
-*   Python 3.10 or higher
-*   `uv` (a fast Python package installer and resolver)
+<details>
+<summary><strong>🐍 FastMCP Client (Python)</strong></summary>
 
-### Installation & Usage
+```python
+import asyncio
+from fastmcp import Client, FastMCP
 
-1.  **Clone the repository:**
-    ```sh
-    git clone https://github.com/amugoodbad229/calculator_mcp_demo.git
-    cd calculator_mcp_demo
-    ```
+client = Client("https://calculator-mcp-demo.fastmcp.app/mcp")
 
-2.  **Set up the virtual environment and install dependencies:**
-    ```sh
-    uv venv
-    source .venv/bin/activate  # On Windows, use `.venv\Scripts\activate`
-    uv add fastmcp httpx
-    ```
+async def main():
+    async with client:
+        # Ensure client can connect
+        await client.ping()
 
-3.  **Run the server:**
-    ```sh
-    uv run server_calculator.py
-    ```
+        # List available operations
+        tools = await client.list_tools()
+        resources = await client.list_resources()
+        prompts = await client.list_prompts()
+
+        # Ex. execute a tool call
+        result = await client.call_tool("your_example_tool", {"param": "value"})
+        print(result)
+
+asyncio.run(main())
+```
+</details>
+
+<details>
+<summary><strong>🧠 OpenAI SDK (Python)</strong></summary>
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+resp = client.responses.create(
+    model="gpt-4.1",
+    tools=[
+        {
+            "type": "mcp",
+            "server_label": "calculator-mcp-demo",
+            "server_url": "https://calculator-mcp-demo.fastmcp.app/mcp",
+            "require_approval": "never",
+        },
+    ],
+    input="Hello from FastMCP Cloud!",
+)
+```
+</details>
+
+<details>
+<summary><strong>🤖 Claude Desktop</strong></summary>
+
+To connect, download and install the `.dxt` configuration file from the **Clients** tab on your FastMCP Cloud dashboard.
+</details>
+
+<details>
+<summary><strong>🖱️ Connect to Cursor</strong></summary>
+
+Install instantly by clicking this link:
+
+**[► Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=calculator-mcp-demo&config=eyJ1cmwiOiJodHRwczovL2NhbGN1bGF0b3ItbWNwLWRlbW8uZmFzdG1jcC5hcHAvbWNwIn0%3D)**
+</details>
+
+<details>
+<summary><strong>⚡ Command Line Integrations (CLI)</strong></summary>
+
+### Gemini CLI
+```sh
+gemini mcp add calculator-mcp-demo https://calculator-mcp-demo.fastmcp.app/mcp --transport http
+```
+
+### Claude Code
+```sh
+claude mcp add --scope local --transport http calculator-mcp-demo https://calculator-mcp-demo.fastmcp.app/mcp
+```
+
+### Codex CLI
+Run this command to add the server:
+```sh
+codex mcp add -- calculator-mcp-demo npx -y mcp-remote@latest https://calculator-mcp-demo.fastmcp.app/mcp
+```
+Or, add this to your Codex configuration file:
+```toml
+[mcp_servers.calculator-mcp-demo]
+command = "npx"
+args = ["-y", "mcp-remote@latest", "https://calculator-mcp-demo.fastmcp.app/mcp"]
+```
+</details>
 
 ## ☁️ Deployment
 
