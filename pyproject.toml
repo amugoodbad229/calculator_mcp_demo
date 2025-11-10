@@ -1,0 +1,11 @@
+[project]
+name = "mcp-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cyclopts>=5.0.0a1",
+    "fastmcp>=2.13.0.2",
+    "httpx>=0.28.1",
+]
